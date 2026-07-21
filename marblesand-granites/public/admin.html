@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Dashboard — Maheshwari Marbles & Granites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+<!-- ============ LOGIN VIEW ============ -->
+<div class="admin-login" id="loginView">
+  <div class="admin-login__card">
+    <p class="eyebrow eyebrow--dark">Staff access</p>
+    <h1 class="admin-login__title">Maheshwari<br>Dashboard</h1>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="login-username">Username</label>
+        <input type="text" id="login-username" name="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn--solid admin-login__submit">
+        <span class="btn-label">Log in</span>
+      </button>
+      <p class="quote-form__status" id="loginStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD VIEW ============ -->
+<div class="admin-dash" id="dashView" hidden>
+  <header class="admin-dash__header">
+    <a href="index.html" class="nav__mark admin-dash__mark">Maheshwari<span>Staff Dashboard</span></a>
+    <div class="admin-dash__header-actions">
+      <button class="admin-refresh" id="refreshBtn" title="Refresh">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+        Refresh
+      </button>
+      <button class="admin-logout" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <main class="admin-dash__main">
+    <div class="admin-stats" id="adminStats"></div>
+
+    <div class="admin-toolbar">
+      <div class="admin-tabs" id="statusTabs">
+        <button class="admin-tab is-active" data-status="">All</button>
+        <button class="admin-tab" data-status="new">New</button>
+        <button class="admin-tab" data-status="contacted">Contacted</button>
+        <button class="admin-tab" data-status="quoted">Quoted</button>
+        <button class="admin-tab" data-status="closed">Closed</button>
+      </div>
+    </div>
+
+    <div class="lead-table-wrap">
+      <table class="lead-table" id="leadTable">
+        <thead>
+          <tr>
+            <th>Received</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Interest</th>
+            <th>Message</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="leadTableBody">
+          <tr><td colspan="8" class="loading-note">Loading leads…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
